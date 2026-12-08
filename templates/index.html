@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ADI BASE - Gastronomía</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <div id="pantalla-login" class="login-container">
+        <div class="login-box">
+            <h1 class="logo" style="text-align: center; color:#4A7CBF; margin-bottom: 30px;">ADI BASE</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">Administración para Restaurantes</p>
+            <input type="email" id="login-correo" placeholder="Correo" value="admin@gmail.com">
+            <input type="password" id="login-password" placeholder="Contraseña" value="admin123">
+            <button onclick="iniciarSesion()" class="btn-primary">Iniciar Sesión</button>
+            
+            <!-- NUEVO: Recuperar contraseña y Registro -->
+            <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 0.85rem;">
+                <a href="#" onclick="abrirModal('modal-recuperar')" style="color: #5B8DEF; text-decoration: none;">¿Olvidaste tu contraseña?</a>
+                <a href="#" onclick="abrirModal('modal-registro')" style="color: #5B8DEF; text-decoration: none;">Crear cuenta</a>
+            </div>
+            <p id="login-error" style="color: red; text-align: center; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <!-- APP -->
+    <div id="pantalla-app" style="display: none;">
+        <div class="sidebar">
+            <div class="logo">ADI BASE</div>
+            <ul id="menu-lateral">
+                <li class="active" data-modulo="instancias">Overview</li>
+                <li data-modulo="usuarios">Control de acceso</li>
+                <li data-modulo="basesdedatos">Bases de datos</li>
+                <li data-modulo="consultas">Consultas optimizadas</li>
+                <li data-modulo="respaldos">Respaldo y recuperación</li>
+                <li data-modulo="alertas">Alertas</li>
+                <li data-modulo="bitacora">Bitácora de Auditoría</li>
+                <!-- NUEVO: Módulos requeridos por el profesor -->
+                <li data-modulo="planeacion">Planeación de Capacidad</li>
+                <li data-modulo="desempeno">Desempeño</li>
+                <li data-modulo="recomendaciones">Recomendaciones</li>
+                <li data-modulo="trazas">Análisis de Trazas</li>
+                <li data-modulo="clasificacion">Clasificación de Datos</li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <header>
+                <h1 id="titulo-pagina">Overview</h1>
+                <div class="user-menu">
+                    <div id="campanita" style="position: relative; cursor: pointer; margin-right: 15px;" onclick="cambiarModulo('alertas', 'Alertas', 'Errores y Alertas Severas')">
+                        <span style="font-size: 1.5rem;">🔔</span>
+                        <span id="contador-alertas" style="position: absolute; top: -5px; right: -5px; background-color: red; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; font-weight: bold; display: none;">0</span>
+                    </div>
+                    <span id="info-usuario">admin_DBA</span>
+                    <button onclick="cerrarSesion()" class="btn-logout">Cerrar Sesión</button>
+                </div>
+            </header>
+
+            <div class="panel">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                    <h2 id="titulo-panel">Información de instancia</h2>
+                    <div>
+                        <input type="text" id="buscador-alertas" placeholder="🔍 Buscar alerta..." style="display:none; padding: 8px; border-radius: 5px; border: 1px solid #ccc; margin-right: 10px;" onkeyup="filtrarAlertas()">
+                        <button id="btn-accion" class="btn-primary" style="display:none; width:auto; padding: 8px 15px;">Acción</button>
+                    </div>
+                </div>
+                
+                <div id="contenido-dinamico">
+                    <p>Cargando...</p>
+                </div>
+
+                <div id="contenedor-grafica" style="display: none; width: 100%; max-width: 400px; margin-top: 30px;">
+                    <canvas id="graficaOverview"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL NUEVA INSTANCIA (ACTUALIZADO CON OPCIONES AVANZADAS) -->
+    <div id="modal-instancia" class="modal">
+        <div class="modal-content">
+            <h2>Enroll a New Server</h2>
+            
+            <select id="inst-alias">
+                <option value="">-- Selecciona la Sucursal --</option>
+                <option value="Sucursal Centro">Sucursal Centro</option>
+                <option value="Sucursal Norte">Sucursal Norte</option>
+                <option value="Sucursal Sur">Sucursal Sur</option>
+                <option value="Sucursal Matriz">Sucursal Matriz</option>
+                <option value="Cocina Central">Cocina Central</option>
+            </select>
+            <input type="text" id="inst-ip" placeholder="Dirección IP (Ej. 192.168.1.100)" pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$" required>
+            <input type="number" id="inst-puerto" placeholder="Puerto" value="1433" min="1" max="65535" required>
+            
+            <select id="inst-version">
+                <option value="">-- Selecciona la Versión --</option>
+                <option value="SQL Server 2019">SQL Server 2019</option>
+                <option value="SQL Server 2022">SQL Server 2022</option>
+                <option value="SQL Server 2025">SQL Server 2025</option>
+            </select>
+            <select id="inst-plataforma">
+                <option value="On-premise">On-premise</option>
+                <option value="Nube">Nube</option>
+            </select>
+            <select id="inst-auth">
+                <option value="SQL Server">SQL Server Auth</option>
+                <option value="Windows">Windows Auth</option>
+            </select>
+            <select id="inst-usuario">
+                <option value="">Cargando usuarios...</option>
+            </select>
+
+            <!-- NUEVO: Opciones avanzadas -->
+            <div style="text-align: left; font-size: 0.85rem; margin: 10px 0; border-top: 1px solid #eee; padding-top: 10px;">
+                <label style="display: block; margin-bottom: 5px;"><input type="checkbox" id="inst-cifrado"> Cifrado de conexión</label>
+                <label style="display: block; margin-bottom: 5px;"><input type="checkbox" id="inst-certificado"> Confiar en certificado del servidor</label>
+                <label style="display: block;"><input type="checkbox" id="inst-credenciales-so"> Usar credenciales del SO</label>
+            </div>
+            
+            <button onclick="guardarInstancia()" class="btn-primary" style="margin-top:10px;">Guardar Instancia</button>
+            <button onclick="cerrarModal('modal-instancia')" class="btn-logout" style="margin-top:10px; width:100%;">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- MODAL NUEVO RESPALDO -->
+    <div id="modal-respaldo" class="modal">
+        <div class="modal-content">
+            <h2>Nuevo Respaldo (Backup)</h2>
+            <select id="resp-bd"><option value="">Cargando bases de datos...</option></select>
+            <select id="resp-tipo">
+                <option value="Completo">Completo</option>
+                <option value="Diferencial">Diferencial</option>
+                <option value="Log">Log</option>
+            </select>
+            <select id="resp-destino">
+                <option value="Local">Local</option>
+                <option value="Remoto">Remoto</option>
+            </select>
+            <button onclick="guardarRespaldo()" class="btn-primary" style="margin-top:10px;">Ejecutar Respaldo</button>
+            <button onclick="cerrarModal('modal-respaldo')" class="btn-logout" style="margin-top:10px; width:100%;">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- NUEVO: MODAL DE REGISTRO DE USUARIO -->
+    <div id="modal-registro" class="modal">
+        <div class="modal-content">
+            <h2>Registrar Nueva Cuenta</h2>
+            <input type="text" id="reg-nombre" placeholder="Nombre Completo">
+            <input type="email" id="reg-correo" placeholder="Correo Electrónico">
+            <input type="password" id="reg-password" placeholder="Contraseña">
+            <button onclick="registrarUsuario()" class="btn-primary" style="margin-top:10px;">Crear Cuenta</button>
+            <button onclick="cerrarModal('modal-registro')" class="btn-logout" style="margin-top:10px; width:100%;">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE RECUPERAR CONTRASEÑA -->
+    <div id="modal-recuperar" class="modal">
+        <div class="modal-content">
+            <h2>Recuperar Contraseña</h2>
+            <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">Ingresa tu correo y te enviaremos una contraseña temporal.</p>
+            <input type="email" id="rec-correo" placeholder="Correo Electrónico">
+            <button onclick="recuperarPassword()" class="btn-primary" style="margin-top:10px;">Enviar</button>
+            <button onclick="cerrarModal('modal-recuperar')" class="btn-logout" style="margin-top:10px; width:100%;">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

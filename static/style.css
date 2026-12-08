@@ -1,0 +1,55 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+body {display: flex;background-color: #333333;height: 100vh;}
+
+/* Sidebar */
+.sidebar { width: 260px; background-color: #213a53; padding: 20px; border-right: 2px solid #e382b1; }
+.logo { font-weight: bold; color: #edbeff; margin-bottom: 30px; font-size: 1.3rem; }
+.sidebar ul { list-style: none; }
+.sidebar li { padding: 12px; margin-bottom: 5px; border-radius: 10px; color: #ffffff; cursor: pointer; font-size: 0.95rem;}
+.sidebar li.active, .sidebar li:hover { background-color: #a4be9b; color: white; }
+
+/* Main Content */
+.main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; color: #d2d4d7; }
+.panel { background-color: white; margin: 0 40px 40px 40px;  padding: 30px; flex: 1; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.panel h2 { font-size: 1.2rem; margin-bottom: 20px; color: #333; }
+
+/* Tarjetas */
+.grid-instancia { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.tarjeta { background-color: #ffffff; padding: 20px; border-radius: 15px; border-left: 5px solid #5b9bef; }
+.tarjeta h3 { color: #677990; margin-bottom: 10px; }
+.tarjeta p { margin-bottom: 5px; font-size: 0.9rem; color: #555; }
+.salud { font-weight: bold; color: #2E7D32; }
+
+/* Tablas */
+.tabla-datos { width: 100%; border-collapse: collapse; margin-top: 15px; }
+.tabla-datos th, .tabla-datos td { border: 1px solid #D0E3F5; padding: 12px; text-align: left; font-size: 0.9rem; color: #333; }
+.tabla-datos th { background-color: #E6F0FA; color: #bf4a4a; font-weight: bold; }
+.tabla-datos tr:nth-child(even) { background-color: #F8FAFC; }
+
+/* Usuario y Logout */
+.user-menu { display: flex; align-items: center; gap: 15px; }
+#info-usuario { font-weight: bold; color: #c5cdd9; }
+.btn-logout { background-color: #ff4d4d; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
+.btn-logout:hover { background-color: #cc0000; }
+
+/* Login */
+.login-container { display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; background-color: #5b8ac8; }
+.login-box { background-color: white; padding: 40px; border-radius: 15px; width: 350px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.login-box input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+.btn-primary { width: 100%; padding: 12px; background-color: #5B8DEF; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; font-weight: bold; }
+.btn-primary:hover { background-color: #4A7CBF; }
+
+/* Modales */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background-color: white; padding: 30px; border-radius: 15px; width: 400px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.modal-content h2 { margin-bottom: 10px; color: #7298cb; }
+.modal-content input, .modal-content select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem; }
+
+/* NUEVO: Ajustes para enlaces y modales */
+.login-box a:hover { text-decoration: underline !important; }
+.modal-content label { cursor: pointer; color: #444; }
+.modal-content input[type="checkbox"] { width: auto; margin-right: 5px; }
+
+/* Estructura App */
+#pantalla-app { display: flex; width: 100%; height: 100vh; }
